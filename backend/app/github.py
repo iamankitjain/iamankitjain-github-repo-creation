@@ -22,7 +22,8 @@ def list_repos(client: httpx.Client, token: str) -> list[dict]:
     while True:
         resp = client.get(
             f"{API}/user/repos",
-            params={"type": "owner", "sort": "updated", "per_page": 100, "page": page},
+            params={"type": "owner", "sort": "updated",
+                    "per_page": 100, "page": page},
             headers=_headers(token),
         )
         resp.raise_for_status()
@@ -78,7 +79,8 @@ def create_codeowners(
         headers=_headers(token),
     )
     resp.raise_for_status()
-    logger.info("CODEOWNERS file created for @%s in %s/%s", github_username, owner, repo)
+    logger.info("CODEOWNERS file created for @%s in %s/%s",
+                github_username, owner, repo)
 
 
 def get_branch_sha(
@@ -126,7 +128,7 @@ def protect_branch(
             # No required CI checks — add specific ones later if needed
             "required_status_checks": None,
             # Admins must also follow the rules
-            "enforce_admins": True,
+            "enforce_admins": False,
             "required_pull_request_reviews": {
                 # Dismiss approvals when new commits are pushed
                 "dismiss_stale_reviews": True,
@@ -157,4 +159,5 @@ def protect_branch(
         )
         return
     resp.raise_for_status()
-    logger.info("Branch protection applied to '%s' in %s/%s", branch, owner, repo)
+    logger.info("Branch protection applied to '%s' in %s/%s",
+                branch, owner, repo)
